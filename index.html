@@ -688,6 +688,23 @@ button{cursor:pointer;background:#f8fafc}
 button:active{background:#e2e8f0}
 button.on{background:#0d9488;border-color:#0d9488;color:#fff}
 #bRef.on{background:#3d42c8;border-color:#3d42c8;color:#fff}
+#bCatastro.on{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:700}
+#bCatastro.on:active{background:#b91c1c;border-color:#b91c1c;color:#fff}
+#catastroInfo{position:absolute;right:10px;top:56px;z-index:600;background:#ffffffee;border:1px solid #99f6e4;border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.5;box-shadow:0 2px 8px #0001;display:none;min-width:210px;max-width:min(300px,calc(100% - 20px))}
+#catastroInfo .catHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+#catastroInfo b{color:#0f172a}
+#catastroInfo .rc{font-weight:800;color:#0f766e;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+#catastroInfo a{color:#0f766e;font-weight:700}
+#catastroInfo .small{color:#64748b;font-size:10px}
+#catastroInfo .catOpacity{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:5px;border-top:1px solid #ccfbf1;color:#475569;font-size:10px}
+#catastroInfo #catastroOpacity{flex:1;min-width:60px;padding:0;height:14px;accent-color:#0f766e;background:none;border:0}
+#catastroInfo #catastroOpacityVal{font-variant-numeric:tabular-nums;min-width:30px;text-align:right;color:#0f766e;font-weight:700}
+#catastroInfo #catastroClose{margin:0;padding:0 2px;border:0;background:none;font-size:15px;line-height:1;color:#64748b;cursor:pointer}
+#catastroInfo #catastroClose:hover{color:#0f172a}
+#catastroInfo .catNums{display:flex;align-items:center;gap:6px;margin-top:5px;color:#dc2626;font-size:10px;font-weight:700;cursor:pointer}
+#catastroInfo .catNums input{margin:0;width:13px;height:13px;accent-color:#dc2626;padding:0}
+#catastroInfo .catNums i{width:9px;height:9px;border-radius:2px;background:#dc2626;display:inline-block}
+.leaflet-popup-content .svno{margin-bottom:6px;padding:14px 8px;text-align:center;font-size:11px;color:#475569;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px}
 #searchWrap{position:relative;flex:1;min-width:150px}
 #q{width:100%}
 #suggest{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:1002;background:#fff;border:1px solid #cbd5e1;border-radius:7px;box-shadow:0 4px 14px #0002;max-height:260px;overflow:auto;display:none}
@@ -706,6 +723,8 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
 .leaflet-popup-content .svbtn{margin-top:7px}
 .leaflet-popup-content .svbtn a{display:inline-block;background:#1d4ed8;color:#fff;border-radius:4px;padding:5px 9px;font-size:11px;font-weight:800;text-decoration:none}
 .leaflet-popup-content .svbtn a:active{background:#1e40af}
+.leaflet-popup-content .svbtn a.svprevLink{display:block;background:none;padding:0;margin-bottom:6px;line-height:0;border-radius:4px}
+.leaflet-popup-content .svbtn img.svprev{display:block;width:100%;max-width:320px;height:auto;border:1px solid #cbd5e1;border-radius:4px;background:#e2e8f0}
 .big{font-size:19px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums}
 .big small{font-size:11px;font-weight:400;color:#64748b}
 .fco{margin-top:6px;padding-top:5px;border-top:1px solid #e5e7eb;font-size:11px;line-height:1.45;color:#374151}.fco b{color:#111827}.roadlen{font-size:12px;line-height:1.45;color:#0f172a;font-variant-numeric:tabular-nums}
@@ -733,6 +752,20 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
 #helpPanel code{background:#f1f5f9;padding:1px 3px;border-radius:3px;font-size:10px}
 #helpPanel .close{position:absolute;right:8px;top:8px;padding:1px 6px;font-size:13px}
 #helpPanel .aviso{background:#fef3c7;border-left:3px solid #f59e0b;padding:4px 6px;margin-top:6px}
+#coordSearch{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:760;width:min(330px,calc(100% - 20px));background:#fffffffa;border:1px solid #94a3b8;border-radius:10px;padding:9px 11px;box-shadow:0 4px 18px #0003;font-size:11px;line-height:1.4;display:none}
+#coordSearch h2{margin:0 22px 7px 0;font-size:13px;color:#0f172a}
+#coordSearch .close{position:absolute;right:7px;top:7px;padding:1px 6px;font-size:13px}
+#coordSearch label{display:block;color:#475569;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin:5px 0 2px}
+#coordSearch select,#coordSearch input{width:100%;box-sizing:border-box;padding:5px 7px;font-size:12px}
+#coordSearch .cs2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#coordSearch .actions{display:flex;align-items:center;gap:8px;margin-top:8px}
+#coordSearch .actions button{background:#0d9488;border-color:#0d9488;color:#fff;font-weight:700;padding:6px 14px}
+#coordSearch .actions button:active{background:#0f766e}
+#coordSearch #csMsg{font-size:10px;line-height:1.3;color:#b91c1c;flex:1;font-variant-numeric:tabular-nums}
+#coordSearch #csMsg.ok{color:#0f766e}
+#coordSearch .hint{margin-top:5px;color:#64748b;font-size:10px}
+#bCoordSearch{background:#f97316;border-color:#f97316;color:#fff;font-weight:700}
+#bCoordSearch:active{background:#ea580c;border-color:#ea580c;color:#fff}
 .linesw{display:inline-block;width:14px;height:4px;background:#e11d48;vertical-align:3px;margin-right:5px;border-radius:2px}
 .maplbl{background:transparent;border:0}
 .maplbl span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-size:10px;font-weight:700;line-height:1;padding:2px 4px;border-radius:3px}
@@ -758,26 +791,27 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
  <button data-base="orto">Ortofoto</button>
  <button data-base="none">Sin fondo</button>
  <span class="sep"></span>
+ <button id="bGps">Activar GPS</button>
+ <button id="bFollow" style="display:none">Siguiendo</button>
+ <button id="bHelp">Ayuda</button>
+ <button id="bCoordSearch">Buscar UTM</button>
  <button id="bRoad" class="on">Carreteras</button>
- <button id="bPk" class="on">PK</button>
- <button id="bPob" class="on">Poblaciones</button>
- <span class="sep"></span>
  <input type="color" id="roadColor" value="#e11d48" title="Color de las carreteras" aria-label="Color de las carreteras" style="width:34px;padding:2px;height:28px;cursor:pointer">
  <select id="roadWeight" title="Grosor de las carreteras" aria-label="Grosor de las carreteras" style="width:54px;padding:4px;cursor:pointer">
   <option value="3">Fino</option><option value="4">Medio</option><option value="5" selected>Normal</option><option value="7">Grueso</option><option value="9">Muy grueso</option>
  </select>
+ <button id="bCatastro">Catastro</button>
+ <button id="bCoord" class="on">Coordenadas</button>
  <button id="bCC" class="on">Etiquetas carreteras</button>
  <button id="bPKlbl" class="on">Etiquetas PK</button>
- <button id="bCoord" class="on">Coordenadas</button>
- <button id="bRef" class="on">Referencial</button>
  <button id="bMeasure">Medir distancias</button>
- <button id="zfit">Ver todo</button>
- <button id="bHelp">Ayuda</button>
- <span class="sep"></span>
- <button id="bGps">Activar GPS</button>
- <button id="bFollow" style="display:none">Siguiendo</button>
  <button id="bWake">Pantalla siempre activa: OFF</button>
+ <button id="bPk" class="on">PK</button>
+ <button id="bPob" class="on">Poblaciones</button>
+ <button id="zfit">Ver todo</button>
+ <span class="sep"></span>
  <span id="searchWrap"><input id="q" type="search" placeholder="Búsqueda por carretera, población o por PK de Referencial" autocomplete="off"><div id="suggest"></div></span>
+ <button id="bRef" class="on">Referencial</button>
 </div>
 <div id="main">
  <div id="map"></div>
@@ -796,7 +830,29 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
  <div><span class="lbl">PK:</span> <span id="lrsPk" class="pk"></span></div>
 </div><div id="gpsInfo"></div>
  <div id="wakeInfo"></div>
+ <div id="catastroInfo">
+  <div class="catHead"><b>Capa Catastro</b><button id="catastroClose" title="Cerrar panel" aria-label="Cerrar panel">×</button></div>
+  <div id="catastroData">Consulta una parcela…</div>
+  <label class="catOpacity">Opacidad <input type="range" id="catastroOpacity" min="20" max="100" step="5" value="75" aria-label="Opacidad de la capa Catastro"><span id="catastroOpacityVal">75%</span></label>
+  <label class="catNums"><input type="checkbox" id="catastroNums" checked> <i></i> Números de parcela</label>
+  <div class="small">© Dirección General del Catastro</div>
+ </div>
  <div id="measureInfo"><b>Medición</b><div id="measureText"></div><button id="mEnd">Terminar</button> <button id="mClear">Borrar</button></div>
+ <div id="coordSearch" role="dialog" aria-label="Buscador por coordenadas">
+  <button class="close" id="csClose" aria-label="Cerrar">×</button>
+  <h2>Buscador por coordenadas</h2>
+  <label for="csZone">Sistema de referencia</label>
+  <select id="csZone">
+   <option value="30" selected>ETRS89 · UTM 30N (25830)</option>
+   <option value="29">ETRS89 · UTM 29N (25829)</option>
+  </select>
+  <div class="cs2">
+   <div><label for="csE">Este (X)</label><input id="csE" type="text" inputmode="decimal" autocomplete="off" placeholder="654321,45"></div>
+   <div><label for="csN">Norte (Y)</label><input id="csN" type="text" inputmode="decimal" autocomplete="off" placeholder="4401250,25"></div>
+  </div>
+  <div class="actions"><button id="csGo">Buscar</button><span id="csMsg"></span></div>
+  <div class="hint">ETRS89, huso 29N o 30N. Acepta coma o punto decimal.</div>
+ </div>
  <div id="helpPanel">
   <button class="close" id="bHelpClose" aria-label="Cerrar">×</button>
   <h2>Carreteras de Zona 4 Trujillo (Sur-Este)</h2>
@@ -810,6 +866,8 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
   <li>Pulsa en cualquier punto del mapa: panel con <b>WGS84</b> (lat/lon) y <b>ETRS89 UTM</b> (Este/Norte). El huso se calcula solo: <b>30N</b> en la Zona 4 y <b>29N</b> si entra una carretera más al oeste. Botón Copiar.</li>
    <li><b>Referencial</b>: recuadro azul con Vía: y PK: real (p. ej. 1+158 m). Solo se actualiza al tocar la traza de la carretera (30 m); si tocas fuera conserva el último PK mientras buscas coordenadas. Con GPS activo sigue tu posición. Un clic manual manda durante 20 s.</li>
     <li><b>Búsqueda por Referencial</b>: en la <b>única caja de búsqueda</b> escribe la vía y su PK (p. ej. <b>CC-420 10+150</b> o <b>CC-420 10150</b>), sin botón ni panel aparte. El mapa va a ese punto y resalta la vía y el PK en rojo.</li>
+   <li><b>Catastro</b>: pulsa <b>Catastro</b> para ver las parcelas; al hacer clic en una parcela aparece su <b>referencia catastral</b> y el enlace a la ficha oficial.</li>
+   <li><b>Street View</b>: al abrir un punto verás una foto de la vía; pulsa la foto o <b>Ver en Street View</b> para moverte por Google Maps.</li>
    <li><b>Pantalla siempre activa: OFF/ON</b> evita que el móvil apague la pantalla (Wake Lock).</li>
    </ol>
   <h3>iOS / iPhone</h3>
@@ -923,11 +981,35 @@ function roadHeading(code,lat,lng){
   if(!q)q=pts[pts.length-1];
   return Math.round(bearingDeg(p,q))%360;
 }
+window.__svNoPrev=function(img){
+  const box=img.closest?img.closest('.svbtn'):null; if(!box)return;
+  box.querySelectorAll('a').forEach(a=>a.style.display='none');
+  img.style.display='none';
+  if(box.querySelector('.svno'))return;
+  const d=document.createElement('div'); d.className='svno';
+  d.textContent='📷 Sin imágenes de Street View en este punto';
+  box.insertBefore(d,box.firstChild);
+};
+window.__svPrev=async function(img){
+  try{
+    const res=await fetch(img.src,{cache:'default'});
+    if(!res.ok)return;
+    const b=await res.blob();
+    if(b.size<2000)window.__svNoPrev(img);
+  }catch(e){}
+};
 function streetViewHTML(lat,lng,heading){
   let url='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+
           Number(lat).toFixed(6)+','+Number(lng).toFixed(6)+'&pitch=0&fov=90';
   if(heading!==null&&heading!==undefined&&isFinite(heading))url+='&heading='+Math.round(heading);
-  return '<div class="svbtn"><a href="'+url+'" target="_blank" rel="noopener noreferrer">🛰️ Ver en Street View</a></div>';
+  const yaw=(heading!==null&&heading!==undefined&&isFinite(heading))?Math.round(heading):0;
+  const img='https://geo0.ggpht.com/cbk?cb_client=maps_sv.tactile&output=thumbnail&thumb=2'+
+            '&w=320&h=200&pitch=0&ll='+Number(lat).toFixed(6)+','+Number(lng).toFixed(6)+'&yaw='+yaw;
+  return '<div class="svbtn">'+
+    '<a class="svprevLink" href="'+url+'" target="_blank" rel="noopener noreferrer" title="Abrir Street View interactivo">'+
+      '<img class="svprev" src="'+img+'" alt="Vista de Street View" width="320" height="200" onload="__svPrev(this)" onerror="__svNoPrev(this)">'+
+    '</a>'+
+    '<a href="'+url+'" target="_blank" rel="noopener noreferrer">🛰️ Ver en Street View</a></div>';
 }
 D.roads.forEach((r,i)=>{
  const casing=L.polyline(r[3],{color:'#ffffff',weight:roadWeight+4,opacity:.95,lineCap:'round',interactive:false});
@@ -1005,7 +1087,7 @@ $('roadWeight').addEventListener('change',e=>{
  document.querySelector('.linesw').style.height=roadWeight+'px';
 });
 $('zfit').onclick=()=>map.fitBounds(D.bbox,{padding:[20,20]});
-$('bHelp').onclick=()=>{$('helpPanel').style.display=$('helpPanel').style.display==='block'?'none':'block';};
+$('bHelp').onclick=()=>{$('coordSearch').style.display='none';$('helpPanel').style.display=$('helpPanel').style.display==='block'?'none':'block';};
 $('bHelpClose').onclick=()=>{$('helpPanel').style.display='none';};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function goPob(k){map.flyTo([D.pob[k][0],D.pob[k][1]],15,{duration:.6});POB[k].openPopup();}
@@ -1103,6 +1185,73 @@ function setCoordSrc(s){
 }
 $('cPantalla').onclick=()=>setCoordSrc('pantalla');
 $('cGps').onclick=()=>setCoordSrc('gps');
+/* Buscador por coordenadas ETRS89 UTM (25829 / 25830), estilo Iberpix */
+function fromUTM(E,N,zone){
+ const a=6378137,f=1/298.257223563,k0=0.9996,r=Math.PI/180;
+ const e2=f*(2-f), ep2=e2/(1-e2);
+ const e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+ const x=E-500000, M=N/k0;
+ const mu=M/(a*(1-e2/4-3*e2*e2/64-5*e2*e2*e2/256));
+ const J1=3*e1/2-27*e1*e1*e1/32;
+ const J2=21*e1*e1/16-55*e1*e1*e1*e1/32;
+ const J3=151*e1*e1*e1/96;
+ const J4=1097*e1*e1*e1*e1/512;
+ const fp=mu+J1*Math.sin(2*mu)+J2*Math.sin(4*mu)+J3*Math.sin(6*mu)+J4*Math.sin(8*mu);
+ const sf=Math.sin(fp), cf=Math.cos(fp), tf=Math.tan(fp);
+ const C1=ep2*cf*cf, T1=tf*tf;
+ const N1=a/Math.sqrt(1-e2*sf*sf);
+ const R1=a*(1-e2)/Math.pow(1-e2*sf*sf,1.5);
+ const D=x/(N1*k0);
+ const lat=fp-(N1*tf/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*Math.pow(D,4)/24
+   +(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*Math.pow(D,6)/720);
+ const lon0=((zone-1)*6-180+3)*r;
+ const lon=lon0+(D-(1+2*T1+C1)*Math.pow(D,3)/6
+   +(5-2*C1+28*T1-3*C1*C1+8*ep2+24*T1*T1)*Math.pow(D,5)/120)/cf;
+ return [lat/r,lon/r];
+}
+function parseUTMNumber(v){
+ let s=String(v==null?'':v).trim().replace(/\s+/g,'');
+ if(!s)return NaN;
+ if(s.indexOf(',')>=0&&s.indexOf('.')>=0)s=s.replace(/\./g,'').replace(',','.');
+ else s=s.replace(',','.');
+ const n=Number(s);
+ return isFinite(n)?n:NaN;
+}
+let coordSearchMarker=null;
+function goCoordSearch(){
+ const msg=$('csMsg');
+ msg.className=''; msg.textContent='';
+ const zone=Number($('csZone').value)===29?29:30;
+ const E=parseUTMNumber($('csE').value), N=parseUTMNumber($('csN').value);
+ if(!isFinite(E)||!isFinite(N)){msg.textContent='Escribe el Este y el Norte.';return;}
+ if(E<100000||E>900000){msg.textContent='El Este debe estar entre 100000 y 900000.';return;}
+ if(N<0||N>10000000){msg.textContent='El Norte debe estar entre 0 y 10000000.';return;}
+ const ll=fromUTM(E,N,zone);
+ if(!isFinite(ll[0])||!isFinite(ll[1])||Math.abs(ll[0])>84){
+  msg.textContent='Esas coordenadas no son válidas en el huso '+zone+'N.'; return;
+ }
+ if(coordSearchMarker){map.removeLayer(coordSearchMarker);coordSearchMarker=null;}
+ coordSearchMarker=L.circleMarker(ll,{radius:9,color:'#ffffff',weight:3,fillColor:'#dc2626',fillOpacity:1,zIndexOffset:1300,bubblingMouseEvents:false}).addTo(map);
+ coordSearchMarker.bindPopup('<div class="pkmini">ETRS89 · UTM '+zone+'N</div>'+
+  '<div class="fco" style="margin-top:0;border-top:0;padding-top:0"><b>UTM '+zone+'N</b> E '+E.toFixed(2)+'  N '+N.toFixed(2)+
+  '<br><b>WGS84</b> '+ll[0].toFixed(6)+', '+ll[1].toFixed(6)+'</div>'+
+  streetViewHTML(ll[0],ll[1],null));
+ map.setView(ll,16,{animate:false});
+ coordSearchMarker.openPopup();
+ msg.className='ok'; msg.textContent='Punto localizado.';
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+}
+$('csGo').onclick=goCoordSearch;
+['csE','csN'].forEach(id=>{
+ $(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goCoordSearch();}});
+});
+$('bCoordSearch').onclick=()=>{
+ const p=$('coordSearch');
+ const open=p.style.display!=='block';
+ p.style.display=open?'block':'none';
+ if(open){$('helpPanel').style.display='none';$('csMsg').textContent='';$('csMsg').className='';}
+};
+$('csClose').onclick=()=>{$('coordSearch').style.display='none';};
 
 let coordOn=true, coordClosed=false, coordSrc='pantalla';
 $('bCoord').onclick=()=>{
@@ -1335,7 +1484,7 @@ function fmtPK(pk){const m=Math.round(pk*1000);return Math.floor(m/1000)+'+'+Str
 function miniPK(pk){return String(pk).replace(/\s*m$/i,'');}
 let refOn=true, lrsLastLL=null, lrsManualUntil=0, lrsLastFromGps=false;
 const LRS_TOL_M=30; /* el referencial solo sigue el cursor dentro de la traza */
-function updateLRS(ll,gpsAcc,fromGps,fromMapClick,fromRoadClick){
+function updateLRS(ll,gpsAcc,fromGps,fromMapClick,fromRoadClick,noPopup){
  if(fromGps&&Date.now()<lrsManualUntil)return;
  const e=LRS.estimate(ll,sel>=0?D.roads[sel][0]:null),panel=$('lrsInfo');
  if(!refOn){panel.style.display='none';if(lrsMarker){map.removeLayer(lrsMarker);lrsMarker=null;}return;}
@@ -1348,10 +1497,221 @@ function updateLRS(ll,gpsAcc,fromGps,fromMapClick,fromRoadClick){
  if(lrsMarker)map.removeLayer(lrsMarker);
  lrsMarker=L.circleMarker(e.snap,{radius:4,color:'#3d42c8',weight:2,fillColor:'#ffffff',fillOpacity:1,bubblingMouseEvents:false}).addTo(map);
  lrsMarker.bindPopup(()=>'<div class="pkmini">'+esc(e.code)+'&nbsp;&nbsp;&nbsp;&nbsp;PK: '+miniPK($('lrsPk').textContent)+'</div>'+coordHTML(e.snap.lat,e.snap.lng)+streetViewHTML(e.snap.lat,e.snap.lng,roadHeading(e.code,e.snap.lat,e.snap.lng)));
- if(fromRoadClick||fromMapClick)lrsMarker.openPopup();
+ if((fromRoadClick||fromMapClick)&&!noPopup)lrsMarker.openPopup();
  lrsLast=e; lrsLastLL=ll; lrsLastFromGps=!!fromGps;
 }
-map.on('click',e=>{updateLRS(e.latlng,0,false,true);});
+map.on('click',e=>{
+  if(catastroOn){updateLRS(e.latlng,0,false,true,false,true);return;}
+  updateLRS(e.latlng,0,false,true);
+});
+/* --- Catastro: capa WMS oficial y consulta de parcela al pinchar --- */
+const CATASTRO_WMS='https://ovc.catastro.meh.es/Cartografia/WMS/ServidorWMS.aspx';
+let catastroOn=false, catastroLayer=null, catastroAbort=null, catastroHintTimer=null, catastroOpacity=75;
+let catastroNums=true, catastroNumOverlay=null, catastroNumAbort=null, catastroNumTimer=null, catastroNumSeq=0, catastroNumRetry=0;
+function catastroGetPane(){
+  if(!map.getPane('catastroPane')){
+    const p=map.createPane('catastroPane');
+    p.style.zIndex=350;
+    p.style.pointerEvents='none';
+  }
+  return 'catastroPane';
+}
+function catastroMsg(html){
+  const box=$('catastroInfo'), data=$('catastroData');
+  if(data)data.innerHTML=html; else box.innerHTML=html;
+  box.style.display='block';
+}
+function setCatastroOpacity(v){
+  v=Math.max(20,Math.min(100,Math.round(Number(v)||75)));
+  catastroOpacity=v;
+  if(catastroLayer)catastroLayer.setOpacity(v/100);
+  const s=$('catastroOpacity'); if(s&&Number(s.value)!==v)s.value=v;
+  const o=$('catastroOpacityVal'); if(o)o.textContent=v+'%';
+}
+function setCatastro(on){
+  catastroOn=on;
+  $('bCatastro').classList.toggle('on',on);
+  if(catastroHintTimer){clearTimeout(catastroHintTimer);catastroHintTimer=null;}
+  if(on){
+    if(!catastroLayer){
+      catastroLayer=L.tileLayer.wms(CATASTRO_WMS,{
+        layers:'PARCELA',styles:'',format:'image/png',transparent:true,
+        version:'1.1.1',pane:catastroGetPane(),opacity:catastroOpacity/100,
+        attribution:'© Dirección General del Catastro'
+      });
+    }
+    catastroLayer.addTo(map);
+    setCatastroOpacity(catastroOpacity);
+    scheduleCatastroLabels();
+    catastroMsg('<div>Haz clic en una parcela para ver su referencia catastral.</div>');
+    catastroHintTimer=setTimeout(()=>{if(catastroOn&&catastroAbort==null){$('catastroInfo').style.display='none';}},8000);
+  }else{
+    if(catastroLayer)map.removeLayer(catastroLayer);
+    if(catastroAbort){catastroAbort.abort();catastroAbort=null;}
+    clearCatastroLabels();
+    $('catastroInfo').style.display='none';
+  }
+}
+$('bCatastro').onclick=()=>setCatastro(!catastroOn);
+$('catastroOpacity').addEventListener('input',e=>setCatastroOpacity(e.target.value));
+$('catastroNums').addEventListener('change',e=>{
+  catastroNums=!!e.target.checked;
+  if(catastroNums)scheduleCatastroLabels(); else clearCatastroLabels();
+});
+$('catastroInfo').addEventListener('click',e=>{
+  if(e.target&&e.target.id==='catastroClose'){$('catastroInfo').style.display='none';}
+});
+function catastroLabelPane(){
+  if(!map.getPane('catastroLabelPane')){
+    const p=map.createPane('catastroLabelPane');
+    p.style.zIndex=360;
+    p.style.pointerEvents='none';
+  }
+  return 'catastroLabelPane';
+}
+function dropCatastroLabels(){
+  if(catastroNumOverlay){map.removeLayer(catastroNumOverlay);catastroNumOverlay=null;}
+}
+function clearCatastroLabels(){
+  catastroNumSeq++;
+  catastroNumRetry=0;
+  if(catastroNumTimer){clearTimeout(catastroNumTimer);catastroNumTimer=null;}
+  if(catastroNumAbort){catastroNumAbort.abort();catastroNumAbort=null;}
+  dropCatastroLabels();
+}
+function scheduleCatastroLabels(delay){
+  if(catastroNumTimer)clearTimeout(catastroNumTimer);
+  catastroNumTimer=setTimeout(()=>{catastroNumTimer=null;updateCatastroLabels();},delay||350);
+}
+async function updateCatastroLabels(){
+  if(!catastroOn||!catastroNums){clearCatastroLabels();return;}
+  if(map.getZoom()<16){clearCatastroLabels();return;}
+  const size=map.getSize();
+  if(!size.x||!size.y||size.x*size.y>6000000)return;
+  const seq=++catastroNumSeq;
+  const fail=()=>{
+    if(seq!==catastroNumSeq)return;
+    catastroNumAbort=null;
+    if(catastroNumRetry<2){
+      catastroNumRetry++;
+      scheduleCatastroLabels(1500);
+      return;
+    }
+    catastroNumRetry=0;
+    dropCatastroLabels();
+  };
+  const bounds=map.getBounds();
+  const nw=map.options.crs.project(bounds.getNorthWest());
+  const se=map.options.crs.project(bounds.getSouthEast());
+  const bbox=[nw.x,se.y,se.x,nw.y].map(n=>n.toFixed(2)).join(',');
+  const mk=layers=>CATASTRO_WMS+'?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS='+layers+
+    '&STYLES=&FORMAT=image/png&TRANSPARENT=true&SRS=EPSG:3857&BBOX='+bbox+
+    '&WIDTH='+size.x+'&HEIGHT='+size.y;
+  if(catastroNumAbort)catastroNumAbort.abort();
+  const ctrl=new AbortController(); catastroNumAbort=ctrl;
+  try{
+    const [resPar,resTxt]=await Promise.all([
+      fetch(mk('PARCELA'),{signal:ctrl.signal,cache:'no-store'}),
+      fetch(mk('PARCELA,TXTPARCELA'),{signal:ctrl.signal,cache:'no-store'})
+    ]);
+    if(seq!==catastroNumSeq)return;
+    if(!/^image\//.test(resPar.headers.get('content-type')||'')||!/^image\//.test(resTxt.headers.get('content-type')||'')){fail();return;}
+    const [bmpPar,bmpTxt]=await Promise.all([
+      createImageBitmap(await resPar.blob()),
+      createImageBitmap(await resTxt.blob())
+    ]);
+    if(seq!==catastroNumSeq)return;
+    const w=size.x,h=size.y;
+    const cpar=document.createElement('canvas');cpar.width=w;cpar.height=h;
+    const xpar=cpar.getContext('2d',{willReadFrequently:true});xpar.drawImage(bmpPar,0,0);
+    const ctxt=document.createElement('canvas');ctxt.width=w;ctxt.height=h;
+    const xtxt=ctxt.getContext('2d',{willReadFrequently:true});xtxt.drawImage(bmpTxt,0,0);
+    const dp=xpar.getImageData(0,0,w,h).data, dt=xtxt.getImageData(0,0,w,h).data;
+    const mask=new Uint8Array(w*h); let count=0;
+    for(let i=0,p=0;i<dt.length;i+=4,p++){
+      if(dp[i]!==dt[i]||dp[i+1]!==dt[i+1]||dp[i+2]!==dt[i+2]||dp[i+3]!==dt[i+3]){mask[p]=1;count++;}
+    }
+    if(seq!==catastroNumSeq)return;
+    if(!count||count>w*h*0.08){catastroNumRetry=0;dropCatastroLabels();catastroNumAbort=null;return;}
+    const out=document.createElement('canvas');out.width=w;out.height=h;
+    const ox=out.getContext('2d');const img=ox.createImageData(w,h);const od=img.data;
+    for(let y=0;y<h;y++){
+      for(let x=0;x<w;x++){
+        const p=y*w+x; if(!mask[p])continue;
+        for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+          if(!dx&&!dy)continue;
+          const nx=x+dx,ny=y+dy; if(nx<0||ny<0||nx>=w||ny>=h)continue;
+          const q=ny*w+nx; if(mask[q])continue;
+          const k=q*4; if(!od[k+3]){const r=Math.abs(dx)>1||Math.abs(dy)>1;od[k]=255;od[k+1]=255;od[k+2]=255;od[k+3]=r?150:255;}
+        }
+      }
+    }
+    for(let p=0;p<mask.length;p++)if(mask[p]){const k=p*4;od[k]=15;od[k+1]=23;od[k+2]=42;od[k+3]=255;}
+    ox.putImageData(img,0,0);
+    const blob=await new Promise(r=>out.toBlob(r,'image/png'));
+    if(seq!==catastroNumSeq)return;
+    dropCatastroLabels();
+    const url=URL.createObjectURL(blob);
+    catastroNumOverlay=L.imageOverlay(url,bounds,{pane:catastroLabelPane(),opacity:1,interactive:false}).addTo(map);
+    catastroNumOverlay.once('load',()=>URL.revokeObjectURL(url));
+    catastroNumRetry=0;
+    catastroNumAbort=null;
+  }catch(err){
+    if(err&&err.name==='AbortError')return;
+    fail();
+  }
+}
+map.on('movestart zoomstart',()=>{dropCatastroLabels();});
+map.on('moveend zoomend',()=>{if(catastroOn&&catastroNums)scheduleCatastroLabels();});
+async function queryCatastro(latlng){
+  const size=map.getSize();
+  const b=map.getBounds();
+  const nw=map.options.crs.project(b.getNorthWest());
+  const se=map.options.crs.project(b.getSouthEast());
+  const pt=map.options.crs.project(latlng);
+  const x=Math.round((pt.x-nw.x)/(se.x-nw.x)*size.x);
+  const y=Math.round((nw.y-pt.y)/(nw.y-se.y)*size.y);
+  if(catastroHintTimer){clearTimeout(catastroHintTimer);catastroHintTimer=null;}
+  if(catastroAbort)catastroAbort.abort();
+  const ctrl=new AbortController(); catastroAbort=ctrl;
+  const timer=setTimeout(()=>ctrl.abort(),12000);
+  catastroMsg('<div>Consultando Catastro…</div>');
+  const qs=new URLSearchParams({
+    SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetFeatureInfo',
+    LAYERS:'PARCELA',QUERY_LAYERS:'PARCELA',STYLES:'',SRS:'EPSG:3857',
+    BBOX:[nw.x,se.y,se.x,nw.y].map(n=>n.toFixed(2)).join(','),
+    WIDTH:size.x,HEIGHT:size.y,X:x,Y:y,INFO_FORMAT:'text/html',FEATURE_COUNT:'5'
+  });
+  try{
+    const res=await fetch(CATASTRO_WMS+'?'+qs,{signal:ctrl.signal,cache:'no-store'});
+    const html=await res.text();
+    clearTimeout(timer);
+    if(catastroAbort!==ctrl)return;
+    catastroAbort=null;
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const a=doc.querySelector('a[href*="OVCListaBienes"]')||doc.querySelector('a');
+    const rc=a?String(a.textContent||'').trim():'';
+    let link=a?(a.getAttribute('href')||''):'';
+    if(link&&!/^https?:\/\//i.test(link))link='https://www1.sedecatastro.gob.es'+link;
+    if(rc){
+      catastroMsg('<div class="rc">'+esc(rc)+'</div>'+
+        (link?'<div><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Ver ficha catastral</a></div>':'')+
+        '<div>Parcela localizada.</div>');
+    }else{
+      const txt=(doc.body?doc.body.textContent:'').replace(/\s+/g,' ').trim();
+      catastroMsg('<div>'+(/no\s+(hay|existe|se)/i.test(txt)?'Sin datos de Catastro en este punto.':'No se ha podido leer la parcela.')+'</div>');
+    }
+  }catch(err){
+    clearTimeout(timer);
+    if(catastroAbort!==ctrl)return;
+    catastroAbort=null;
+    catastroMsg('<div>'+(err&&err.name==='AbortError'?'La consulta tardó demasiado.':'No se pudo consultar Catastro.')+'</div><div>Comprueba la conexión.</div>');
+  }
+}
+map.on('click',e=>{
+  if(!catastroOn||measuring)return;
+  queryCatastro(e.latlng);
+});
 $('bRef').addEventListener('click',()=>{if(!refOn&&lrsMarker){lrsMarker.closePopup();}});
 
 $('bRef').onclick=()=>{
