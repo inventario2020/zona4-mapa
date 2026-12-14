@@ -155,3 +155,26 @@ Commit de este ajuste en ambos repositorios: `Referencial activo: etiqueta PK pe
 Commit de este ajuste en ambos repositorios: `Etiqueta Referencial con fondo azul, letras blancas y PK separado`.
 Commit de este ajuste en ambos repositorios: `Título de compartir de Zona 1 igual al de Zona 4`.
 Commit de este ajuste en ambos repositorios: `Zona 4 sin metaetiquetas og, como estaba antes`.
+
+## 18) 14/12/2026 - Capa Suelo Urbano (IDE Extremadura) sobre la base actual de GitHub
+
+- **Base de trabajo**: se partió de la última versión publicada en GitHub (la que ya funcionaba), que incluía cambios previos hechos en remoto (Catastro, Buscar UTM/coordenadas, Street View, Ayuda e iOS/iPhone, etc.). No se han pisado esos cambios.
+- **Nuevo**: se añadió en los visores completos (IGN) de Zona 1 y Zona 4 la capa WMS **Suelo Urbano** procedente de la IDE de Extremadura (CICTEX): `https://mapas.ideex.es/CICTEX/urbanismo?`, capa `CICTEX_URBANISMO_CLASIFICACION_SUELO_URBANO` (III-04 Suelo urbano).
+- **Botón**: `Suelo Urbano` (activar/desactivar). Estilo activo en **naranja** (como "Buscar UTM"). Se colocó en orden alfabético en la barra (después de `Referencial` y antes de `Ver todo`).
+- **Ámbito**: solo visores completos/online (`Mapa_Zona1_IGN.html`, `Mapa_Zona4_IGN.html` y sus copias de GitHub Pages / EXPORTAR). Los visores ligeros (`Mapa_Zona1.html`, `Mapa_Zona4.html`) no incluyen esta capa porque son SVG offline y la capa es un WMS online.
+- Archivos actualizados por zona (completos): `index.html` de GitHub Pages y `Mapa_ZonaX_IGN.html` (y copias EXPORTAR en Zona 4).
+
+**Hashes vigentes tras este cambio** (los de la sección anterior quedan sustituidos por estos):
+
+| Repositorio | Archivo | MD5 |
+|---|---|---|
+| `zona1-mapa` | `index.html` | `14AB5E1C63E712AED5EEED023616BF44` |
+| `zona1-mapa` | `README.md` | `4BF2746A11BACA1ACA8C42B47970D4EF` |
+| `zona1-mapa` | `Ayuda.txt` | `EC9C6F05FA29744D1BF588DD7BFF9BB3` |
+| `zona4-mapa` | `index.html` | `E1DA4CDCAC4C3AF603C1A408E086CA1D` |
+| `zona4-mapa` | `README.md` | `B83A1298116EE1BAC259EC008A7DF0C7` |
+| `zona4-mapa` | `Ayuda.txt` | `367ADF6343DA71812E24A6A03DD5B2EC` |
+
+Los dos `CHAT_Sesion_Actual.md` se comprueban byte a byte con la API de GitHub; no se incluye su propio hash para evitar una autorreferencia.
+
+Commit de este ajuste en ambos repositorios: `Capa Suelo Urbano (IDE Extremadura) en visores completos`.
