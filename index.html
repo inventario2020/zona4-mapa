@@ -692,6 +692,15 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
 #bCatastro.on:active{background:#b91c1c;border-color:#b91c1c;color:#fff}
 #bSuelo.on{background:#f97316;border-color:#f97316;color:#fff;font-weight:700}
 #bSuelo.on:active{background:#ea580c;border-color:#ea580c;color:#fff}
+#sueloInfo{position:absolute;right:10px;top:56px;z-index:600;background:#ffffffee;border:1px solid #fed7aa;border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.5;box-shadow:0 2px 8px #0001;display:none;min-width:210px;max-width:min(300px,calc(100% - 20px))}
+#sueloInfo .catHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+#sueloInfo b{color:#0f172a}
+#sueloInfo .catOpacity{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:5px;border-top:1px solid #ffedd5;color:#475569;font-size:10px}
+#sueloInfo #sueloOpacity{flex:1;min-width:60px;padding:0;height:14px;accent-color:#f97316;background:none;border:0}
+#sueloInfo #sueloOpacityVal{font-variant-numeric:tabular-nums;min-width:30px;text-align:right;color:#ea580c;font-weight:700}
+#sueloInfo #sueloClose{margin:0;padding:0 2px;border:0;background:none;font-size:15px;line-height:1;color:#64748b;cursor:pointer}
+#sueloInfo #sueloClose:hover{color:#0f172a}
+#sueloInfo .small{color:#64748b;font-size:10px}
 #catastroInfo{position:absolute;right:10px;top:56px;z-index:600;background:#ffffffee;border:1px solid #99f6e4;border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.5;box-shadow:0 2px 8px #0001;display:none;min-width:210px;max-width:min(300px,calc(100% - 20px))}
 #catastroInfo .catHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
 #catastroInfo b{color:#0f172a}
@@ -840,6 +849,11 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
   <label class="catNums"><input type="checkbox" id="catastroNums" checked> <i></i> Números de parcela</label>
   <div class="small">© Dirección General del Catastro</div>
  </div>
+ <div id="sueloInfo">
+  <div class="catHead"><b>Suelo Urbano</b><button id="sueloClose" title="Cerrar panel" aria-label="Cerrar panel">&times;</button></div>
+  <label class="catOpacity">Opacidad <input type="range" id="sueloOpacity" min="0" max="100" step="5" value="70" aria-label="Opacidad de la capa Suelo Urbano"><span id="sueloOpacityVal">70%</span></label>
+  <div class="small">&copy; IDE Extremadura / CICTEX</div>
+ </div>
  <div id="measureInfo"><b>Medición</b><div id="measureText"></div><button id="mEnd">Terminar</button> <button id="mClear">Borrar</button></div>
  <div id="coordSearch" role="dialog" aria-label="Buscador por coordenadas">
   <button class="close" id="csClose" aria-label="Cerrar">×</button>
@@ -870,7 +884,7 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
    <li><b>Referencial</b>: recuadro azul con Vía: y PK: real (p. ej. 1+158 m). Solo se actualiza al tocar la traza de la carretera (30 m); si tocas fuera conserva el último PK mientras buscas coordenadas. Con GPS activo sigue tu posición. Un clic manual manda durante 20 s.</li>
     <li><b>Búsqueda por Referencial</b>: en la <b>única caja de búsqueda</b> escribe la vía y su PK (p. ej. <b>CC-420 10+150</b> o <b>CC-420 10150</b>), sin botón ni panel aparte. El mapa va a ese punto y resalta la vía y el PK en rojo.</li>
    <li><b>Catastro</b>: pulsa <b>Catastro</b> para ver las parcelas; al hacer clic en una parcela aparece su <b>referencia catastral</b> y el enlace a la ficha oficial.</li>
-   <li><b>Suelo Urbano</b>: pulsa <b>Suelo Urbano</b> para activar/desactivar la capa de suelo urbano procedente de la IDE de Extremadura (CICTEX).</li>
+   <li><b>Suelo Urbano</b>: pulsa <b>Suelo Urbano</b> para activar/desactivar la capa de suelo urbano procedente de la IDE de Extremadura (CICTEX). Puedes ajustar su opacidad (0-100%).</li>
    <li><b>Street View</b>: al abrir un punto verás una foto de la vía; pulsa la foto o <b>Ver en Street View</b> para moverte por Google Maps.</li>
    <li><b>Pantalla siempre activa: OFF/ON</b> evita que el móvil apague la pantalla (Wake Lock).</li>
    </ol>
@@ -1720,24 +1734,43 @@ $('bRef').addEventListener('click',()=>{if(!refOn&&lrsMarker){lrsMarker.closePop
 
 /* --- Suelo urbano (IDE Extremadura / CICTEX) --- */
 const SUELO_WMS='https://mapas.ideex.es/CICTEX/urbanismo?';
-let sueloOn=false, sueloLayer=null;
+let sueloOn=false, sueloLayer=null, sueloOpacity=70;
+function setSueloOpacity(v){
+  v=Math.max(0,Math.min(100,Math.round(Number(v)||0)));
+  sueloOpacity=v;
+  if(sueloLayer) sueloLayer.setOpacity(v/100);
+  const s=$('sueloOpacity'); if(s&&Number(s.value)!==v) s.value=v;
+  const o=$('sueloOpacityVal'); if(o) o.textContent=v+'%';
+}
 function setSuelo(on){
   sueloOn=!!on;
   $('bSuelo').classList.toggle('on',sueloOn);
+  const info=$('sueloInfo');
   if(sueloOn){
     if(!sueloLayer){
       sueloLayer=L.tileLayer.wms(SUELO_WMS,{
         layers:'CICTEX_URBANISMO_CLASIFICACION_SUELO_URBANO',
         format:'image/png',transparent:true,version:'1.3.0',
+        opacity:sueloOpacity/100,
         attribution:'&copy; IDE Extremadura / CICTEX'
       });
     }
     sueloLayer.addTo(map);
+    setSueloOpacity(sueloOpacity);
+    if(info){
+      const cat=$('catastroInfo');
+      const catOn=cat && cat.style.display!=='none';
+      info.style.top = catOn ? (cat.getBoundingClientRect().height + cat.offsetTop + 8) + 'px' : '56px';
+      info.style.display='block';
+    }
   }else{
     if(sueloLayer) map.removeLayer(sueloLayer);
+    if(info) info.style.display='none';
   }
 }
 $('bSuelo').onclick=()=>setSuelo(!sueloOn);
+$('sueloOpacity').addEventListener('input',e=>setSueloOpacity(e.target.value));
+$('sueloInfo').addEventListener('click',e=>{ if(e.target&&e.target.id==='sueloClose'){ $('sueloInfo').style.display='none'; } });
 
 $('bRef').onclick=()=>{
  refOn=!refOn;

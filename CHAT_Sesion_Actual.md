@@ -178,3 +178,28 @@ Commit de este ajuste en ambos repositorios: `Zona 4 sin metaetiquetas og, como 
 Los dos `CHAT_Sesion_Actual.md` se comprueban byte a byte con la API de GitHub; no se incluye su propio hash para evitar una autorreferencia.
 
 Commit de este ajuste en ambos repositorios: `Capa Suelo Urbano (IDE Extremadura) en visores completos`.
+
+## 19) 14/12/2026 - Suelo Urbano: control de opacidad (0-100%)
+
+- **Mejora pedida por el usuario**: al ser una capa WMS, se añadió control de **opacidad 0-100%** para "Suelo Urbano".
+- **UI**: al activar "Suelo Urbano" aparece un panel pequeño (estilo Catastro) con deslizador de opacidad (0-100, paso 5, valor por defecto 70%) y el valor en %. El botón de cierre (×) oculta el panel; la capa sigue activa hasta pulsar de nuevo "Suelo Urbano".
+- **Posición**: el panel se coloca bajo el panel de Catastro cuando éste está visible, para no solaparse.
+- **Implementación**: `L.tileLayer.wms` con `opacity` inicial y `setOpacity()` al mover el deslizador; variable `sueloOpacity`.
+- **Ámbito**: solo visores completos/online (`Mapa_Zona1_IGN.html`, `Mapa_Zona4_IGN.html` y copias GitHub Pages / EXPORTAR). Los visores ligeros siguen sin esta capa (SVG offline).
+- Archivos actualizados: `index.html` de GitHub Pages y `Mapa_ZonaX_IGN.html` (y copias EXPORTAR en Zona 4).
+
+**Hashes vigentes tras este cambio** (sustituyen a los de la sección 18):
+
+| Repositorio | Archivo | MD5 |
+|---|---|---|
+| `zona1-mapa` | `index.html` | `E27C98731CBFE49D597A8F6741F5497F` |
+| `zona1-mapa` | `README.md` | `4BF2746A11BACA1ACA8C42B47970D4EF` |
+| `zona1-mapa` | `Ayuda.txt` | `EC9C6F05FA29744D1BF588DD7BFF9BB3` |
+| `zona4-mapa` | `index.html` | `22D2AB8C5AC54394457EFE38114BBAA4` |
+| `zona4-mapa` | `README.md` | `B83A1298116EE1BAC259EC008A7DF0C7` |
+| `zona4-mapa` | `Ayuda.txt` | `367ADF6343DA71812E24A6A03DD5B2EC` |
+
+Los dos `CHAT_Sesion_Actual.md` se comprueban byte a byte con la API de GitHub; no se incluye su propio hash para evitar una autorreferencia.
+
+Commit de este ajuste en ambos repositorios: `Suelo Urbano con control de opacidad (0-100)`.
+
