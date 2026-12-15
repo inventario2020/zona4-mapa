@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -701,6 +701,7 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
 #sueloInfo #sueloClose{margin:0;padding:0 2px;border:0;background:none;font-size:15px;line-height:1;color:#64748b;cursor:pointer}
 #sueloInfo #sueloClose:hover{color:#0f172a}
 #sueloInfo .small{color:#64748b;font-size:10px}
+.suelo-orange{filter:hue-rotate(25deg) saturate(1.35) brightness(1.02)}
 #catastroInfo{position:absolute;right:10px;top:56px;z-index:600;background:#ffffffee;border:1px solid #99f6e4;border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.5;box-shadow:0 2px 8px #0001;display:none;min-width:210px;max-width:min(300px,calc(100% - 20px))}
 #catastroInfo .catHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
 #catastroInfo b{color:#0f172a}
@@ -716,8 +717,9 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
 #catastroInfo .catNums input{margin:0;width:13px;height:13px;accent-color:#dc2626;padding:0}
 #catastroInfo .catNums i{width:9px;height:9px;border-radius:2px;background:#dc2626;display:inline-block}
 .leaflet-popup-content .svno{margin-bottom:6px;padding:14px 8px;text-align:center;font-size:11px;color:#475569;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px}
-#searchWrap{position:relative;flex:1;min-width:150px}
-#q{width:100%}
+#searchRow{display:flex;gap:6px;align-items:center;flex:1 1 100%;min-width:260px;order:20;width:100%}
+#searchWrap{position:relative;flex:1;min-width:220px}
+#q{width:100%;min-height:34px}
 #suggest{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:1002;background:#fff;border:1px solid #cbd5e1;border-radius:7px;box-shadow:0 4px 14px #0002;max-height:260px;overflow:auto;display:none}
 #suggest .sg{padding:5px 8px;font-size:11px;line-height:1.3;cursor:pointer;border-bottom:1px solid #f1f5f9}
 #suggest .sg:last-child{border-bottom:0}
@@ -736,6 +738,16 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
 .leaflet-popup-content .svbtn a:active{background:#1e40af}
 .leaflet-popup-content .svbtn a.svprevLink{display:block;background:none;padding:0;margin-bottom:6px;line-height:0;border-radius:4px}
 .leaflet-popup-content .svbtn img.svprev{display:block;width:100%;max-width:320px;height:auto;border:1px solid #cbd5e1;border-radius:4px;background:#e2e8f0}
+.leaflet-popup-content .svbtn .svsplit{display:flex;gap:6px;margin-bottom:6px}
+.leaflet-popup-content .svbtn .svsplit a.svprevLink{flex:1;margin-bottom:0;min-width:0}
+.leaflet-popup-content .svbtn .svsplit img.svprev{max-width:100%}
+.leaflet-popup-content .svbtn .svcap{display:block;font-size:9px;font-weight:700;color:#334155;margin:2px 0 0;line-height:1.2;text-align:center}
+.leaflet-popup-content .svbtn .svcap.crec{color:#1d4ed8}
+.leaflet-popup-content .svbtn .svcap.dec{color:#dc2626}
+.leaflet-popup-content .svbtn .svlinks{display:flex;gap:6px;flex-wrap:wrap}
+.leaflet-popup-content .svbtn .svlinks a{flex:1;text-align:center;min-width:120px}
+.leaflet-popup-content .svbtn .svlinks a.crec{background:#1d4ed8}
+.leaflet-popup-content .svbtn .svlinks a.dec{background:#dc2626}
 .big{font-size:19px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums}
 .big small{font-size:11px;font-weight:400;color:#64748b}
 .fco{margin-top:6px;padding-top:5px;border-top:1px solid #e5e7eb;font-size:11px;line-height:1.45;color:#374151}.fco b{color:#111827}.roadlen{font-size:12px;line-height:1.45;color:#0f172a;font-variant-numeric:tabular-nums}
@@ -789,7 +801,7 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
 .pob-dot{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 @media(max-width:700px){
  header h1{font-size:13px} #toolbar{padding:6px 8px;gap:5px} button,input{font-size:12px;padding:5px 7px}
- #searchWrap{order:20;flex-basis:100%} #status{font-size:10px;bottom:6px;left:6px}
+ #searchRow{flex-basis:100%;min-width:0} #status{font-size:10px;bottom:6px;left:6px}
 }
 </style>
 </head>
@@ -821,9 +833,10 @@ button.on{background:#0d9488;border-color:#0d9488;color:#fff}
  <button id="bPob" class="on">Poblaciones</button>
  <button id="bSuelo">Suelo Urbano</button>
  <button id="zfit">Ver todo</button>
- <span class="sep"></span>
- <span id="searchWrap"><input id="q" type="search" placeholder="Búsqueda por carretera, población o por PK de Referencial" autocomplete="off"><div id="suggest"></div></span>
- <button id="bRef" class="on">Referencial</button>
+ <div id="searchRow">
+  <span id="searchWrap"><input id="q" type="search" placeholder="Búsqueda por carretera, población o por PK de Referencial" autocomplete="off"><div id="suggest"></div></span>
+  <button id="bRef" class="on">Referencial</button>
+ </div>
 </div>
 <div id="main">
  <div id="map"></div>
@@ -1017,17 +1030,37 @@ window.__svPrev=async function(img){
   }catch(e){}
 };
 function streetViewHTML(lat,lng,heading){
-  let url='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+
-          Number(lat).toFixed(6)+','+Number(lng).toFixed(6)+'&pitch=0&fov=90';
-  if(heading!==null&&heading!==undefined&&isFinite(heading))url+='&heading='+Math.round(heading);
-  const yaw=(heading!==null&&heading!==undefined&&isFinite(heading))?Math.round(heading):0;
-  const img='https://geo0.ggpht.com/cbk?cb_client=maps_sv.tactile&output=thumbnail&thumb=2'+
-            '&w=320&h=200&pitch=0&ll='+Number(lat).toFixed(6)+','+Number(lng).toFixed(6)+'&yaw='+yaw;
+  const ll=Number(lat).toFixed(6)+','+Number(lng).toFixed(6);
+  const hasH=heading!==null&&heading!==undefined&&isFinite(heading);
+  const yaw=hasH?((Math.round(heading)%360)+360)%360:0;
+  const yawBack=(yaw+180)%360;
+  const mkUrl=y=>'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+ll+'&pitch=0&fov=90&heading='+y;
+  const mkImg=y=>'https://geo0.ggpht.com/cbk?cb_client=maps_sv.tactile&output=thumbnail&thumb=2&w=320&h=200&pitch=0&ll='+ll+'&yaw='+y;
+  if(!hasH){
+    const url=mkUrl(yaw);
+    return '<div class="svbtn">'+
+      '<a class="svprevLink" href="'+url+'" target="_blank" rel="noopener noreferrer" title="Abrir Street View interactivo">'+
+        '<img class="svprev" src="'+mkImg(yaw)+'" alt="Vista de Street View" width="320" height="200" onload="__svPrev(this)" onerror="__svNoPrev(this)">'+
+      '</a>'+
+      '<a href="'+url+'" target="_blank" rel="noopener noreferrer">Ver en Street View</a></div>';
+  }
+  const urlF=mkUrl(yaw), urlB=mkUrl(yawBack);
   return '<div class="svbtn">'+
-    '<a class="svprevLink" href="'+url+'" target="_blank" rel="noopener noreferrer" title="Abrir Street View interactivo">'+
-      '<img class="svprev" src="'+img+'" alt="Vista de Street View" width="320" height="200" onload="__svPrev(this)" onerror="__svNoPrev(this)">'+
-    '</a>'+
-    '<a href="'+url+'" target="_blank" rel="noopener noreferrer">🛰️ Ver en Street View</a></div>';
+    '<div class="svsplit">'+
+      '<a class="svprevLink" href="'+urlF+'" target="_blank" rel="noopener noreferrer" title="Street View PK Creciente">'+
+        '<img class="svprev" src="'+mkImg(yaw)+'" alt="Street View PK Creciente" width="320" height="200" onload="__svPrev(this)" onerror="__svNoPrev(this)">'+
+        '<span class="svcap crec">PK Creciente</span>'+
+      '</a>'+
+      '<a class="svprevLink" href="'+urlB+'" target="_blank" rel="noopener noreferrer" title="Street View PK Decreciente">'+
+        '<img class="svprev" src="'+mkImg(yawBack)+'" alt="Street View PK Decreciente" width="320" height="200" onload="__svPrev(this)" onerror="__svNoPrev(this)">'+
+        '<span class="svcap dec">PK Decreciente</span>'+
+      '</a>'+
+    '</div>'+
+    '<div class="svlinks">'+
+      '<a class="crec" href="'+urlF+'" target="_blank" rel="noopener noreferrer">Ver PK Creciente</a>'+
+      '<a class="dec" href="'+urlB+'" target="_blank" rel="noopener noreferrer">Ver PK Decreciente</a>'+
+    '</div>'+
+  '</div>';
 }
 D.roads.forEach((r,i)=>{
  const casing=L.polyline(r[3],{color:'#ffffff',weight:roadWeight+4,opacity:.95,lineCap:'round',interactive:false});
@@ -1130,7 +1163,12 @@ function findResults(q,raw){
 function goRes(x){
  if(x.t==='pk'){goRef(x.r,x.pk);return;}
  if(x.t==='err')return;
- if(x.t==='r'){select(x.i);map.fitBounds(RL[x.i].getBounds(),{padding:[35,35],maxZoom:16});RL[x.i].openPopup();}
+ if(x.t==='r'){
+  select(x.i);
+  const r=D.roads[x.i], p0=r[3][0];
+  map.setView([p0[0],p0[1]],16);
+  RL[x.i].openPopup(L.latLng(p0[0],p0[1]));
+ }
  else goPob(x.i);
 }
 function renderSuggest(){
@@ -1752,6 +1790,7 @@ function setSuelo(on){
         layers:'CICTEX_URBANISMO_CLASIFICACION_SUELO_URBANO',
         format:'image/png',transparent:true,version:'1.3.0',
         opacity:sueloOpacity/100,
+        className:'suelo-orange',
         attribution:'&copy; IDE Extremadura / CICTEX'
       });
     }
